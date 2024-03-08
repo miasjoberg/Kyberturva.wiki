@@ -3,10 +3,33 @@
 WMWaren Nat-verkossa on valmiina TCP/IP- verkon ydinpalvelut. Koulun koneissa on seuraavanlainen:
 
 
-![WMWareNATVerkko drawio](https://github.com/miasjoberg/Kyberturva/assets/142009159/0bb06717-6e8d-48f4-9db4-a23fcc28a609)
+![WMWareNATVerkko drawio](https://github.com/miasjoberg/Kyberturva/assets/142009159/3e36ea13-765e-4241-adc3-9e16bbd5b40f)
+
 
 ## DNS-palvelimet
-DNS-palvelimen tehtävänä on kertoa mistä IP-osoitteesta palvelin löytyy. Esimerkiksi, jos käyttäjä kirjoittaa selaimen
+DNS-palvelimen (Domain Name Service ) tehtävänä on kertoa mistä IP-osoitteesta palvelin löytyy. Esimerkiksi, jos käyttäjä kirjoittaa selaimen
 osoiteriville **www.raseko.fi**, selain ottaa yhteyden tietokoneen asetuksissa määriteltyyn  DNS-palvelimeen ja kysyy siltä,
-mikä IP-osoite www.raseko.fi on. Jos oman koneen asetuksissa määritelty DNS-palvelin ei tiedä vastausta,
+mikä IP-osoite www.raseko.fi-koneella on. Jos oman koneen asetuksissa määritelty DNS-palvelin ei tiedä vastausta,
 se välittää kysymyksen eteenpäin seuraavalla DNS-palvelimelle . Oletuksena DNS-palvelimena on VMWareDNS-palvelin. Se välittää kysymyksen edelleen luokan DSN-palvelimelle, jos ne eivät osaa vastata, kysymys menee Rasekon Internet- operaattorin  DNS-palvelimelle.
+
+Kun rakennetaan Windows-toimialue ( domain), ensin asennetaan hakemistopalvelin  ( Active Director , jonka asennuksen
+yhteydessä luodaan  toimialueeen  DNS-palvelin. Kaikissa toimialueen  liitettävissä tietokoneissa ensisijaisena DNS-palvelimena pitää olla
+tämän palvelimen IP-osoite. Esimerkin tapauksessa `192.168.196.10`. Jotta AD:n DNS-palvelin löytäisi luokan DNS-palvelimet, sen asetuksiin on määriteltävä **forwader**-palvelimiksi luokan DNS-palvelimet `10.66.0.2 ja  10.66.0.3` . Forvander-palvelimeksi voi tarvittaessa  myös määritellä  VMWaren DNS-palvelimen  `192.168.196.2` koska siitä on forward-luokan määritys luokan palvelimiin.
+
+## DHCP- palvelin
+
+VMWAren NAT-verkossa on DHCP ( Dynamic Host Configuration Protocol) Sen tehtävänä on antaa koneille niiden
+tarvitsemat  IP-asetukset:
+
+* IP-osoite
+* verkkopeite
+* reitittimen  ( default gateway ) IP-osoite
+* DNS-palvelimen  IP-osoite
+
+Valitettavasti VMWaren DHCP ei osaa antaa AD-palvelimen integroidun  DNS-palvelimen IP-osoitetta. Siksi toimialueeseen
+liitettävien tietokoneiden on käytettävä kiinteitä IP-asetuksia. Esimerkin  **CyberWS1**-koneen asetuksiksi määritellään:
+
+* IP-osoite : `192.168.196.39` ( jokin käyttämätön osoite jonka viimeineinen numero on alle 128 )
+* Verkkobittien määrä 24
+* Reitittimen osoite: `192.168.196.2` ( VMWare Gateway) 
+* Ensisijainen DNS-palvelin: `192.168.196.10` ( AD-koneen IP-osoite )
