@@ -33,3 +33,12 @@ liitettävien tietokoneiden on käytettävä kiinteitä IP-asetuksia. Esimerkin 
 * Verkkobittien määrä 24
 * Reitittimen osoite: `192.168.196.2` ( VMWare Gateway) 
 * Ensisijainen DNS-palvelin: `192.168.196.10` ( AD-koneen IP-osoite )
+
+## Reititin 
+Reitittimen tehtävä on mahdollistaa verkkojen välinen tietoliikenne . VMWare Gateway `192.168.196.2` yhdistää virtuaalien verkon `192.168.196.0/24`
+luokan verkkoon. Luokan verkossa oleva reititin taas muodostaa yhteyden  Internet-operaattorin verkkoon ja operaattorin muut reitittimet lopulta internettiin.
+
+## NAT-prosessi
+
+Reitittimeen on integroitu NAT-palvelu ( NetWork Address Translation) , joka muuttaa VmWare-verkon käyttämät IP-osoitteet oikean koneen käyttämäksi IP-osoitteeksi.
+
