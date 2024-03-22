@@ -3,7 +3,8 @@
 WMWaren Nat-verkossa on valmiina TCP/IP- verkon ydinpalvelut. Koulun koneissa on seuraavanlainen:
 
 
-![WMWareNATVerkko drawio](https://github.com/miasjoberg/Kyberturva/assets/142009159/3e36ea13-765e-4241-adc3-9e16bbd5b40f)
+![WMWareNATVerkko drawio](https://github.com/miasjoberg/Kyberturva/assets/142009159/890adf57-ca79-4d07-b659-c3836f605b59)
+
 
 
 ## DNS-palvelimet
