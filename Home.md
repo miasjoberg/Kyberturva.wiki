@@ -4,7 +4,8 @@ WMWaren Nat-verkossa on valmiina TCP/IP- verkon ydinpalvelut. Koulun koneissa on
 WMWares Nat networl contains TCP/IP core services. Classroom computers has following structure:
 
 
-![WMWareNATVerkko drawio]https://github.com/miasjoberg/Kyberturva.wiki.git
+![WMWareNATVerkko drawio](https://github.com/miasjoberg/Kyberturva/assets/142009159/dde84042-fab1-43f0-a801-33c1dd1c35ab)
+
 
 **VMWaren-virtuaalinen lähiverkko**
 
