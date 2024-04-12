@@ -14,3 +14,5 @@ Suurissa organisaatioissa ei ole tarkoituksen mukaista määritellä käyttöoik
 * delete (D) tiedoston poisto-oikeus
 
 Lisäksi voidaan määritellä vielä tarkempia oikeuksia, kuten tiedostolistaus-oikeus, attribuuttien ja laajennettujen attribuuttien katseluoikeus. 
+
+Oikeus voidaan myöntää tai kieltää . Oikeuksien kieltäminen menee aina myöntämisen edelle. Esim. jos Domain admins-ryhmillä on kaikki oikeudet jonnekkin kansioon ja samalla Domain Users -ryhmältä on kielletty lukuoikeus, se poistuu myös Domain Admin -ryhmän jäseniltä, koska he kuuluvat aina myös Domain  Users -ryhmään.
