@@ -28,7 +28,7 @@ Ping statistics for 10.66.0.21:
 Approximate round trip times in milli-seconds:
     Minimum = 0ms, Maximum = 0ms, Average = 0ms
 ```
-DNS-palvelu toimii, koska ping kertoo palvelimen IP-osoitteen `10.66.0.21`. Myös yhteys on kunnossa koska kaikkiin neljä lähetettyä testipakettia tulivat takaisin lähettäjälle. 
+DNS-palvelu toimii, koska ping kertoo palvelimen IP-osoitteen `10.66.0.21`. Myös yhteys on kunnossa koska kaikki neljä lähetettyä testipakettia tulivat takaisin lähettäjälle. 
 
 > :warning: PING-komento käyttää **ICMP**- protokollaa ( Internet Control Message Protocol ), jossa ei ole porttinumeroita. Tästä syystä NAT-palvelua  käytettäessä vastauksia ei välttämättä saada, koska NAT-palvelin ohjaa vastaukset väärälle koneelle.
 
