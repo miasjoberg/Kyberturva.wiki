@@ -3,7 +3,7 @@
 Verkkoyhteyksien toimivuutta voidaan testata käyttöjärjestelmän peruskomentojen avulla. Suurin osa toiminnoista pitää suorittaa järjestelmävalvojan oikeuksin.
 
 ## Verkkoasetukset
-* Käytössä oleva varkkoasetukset saadaa komennolla  `ipconfig /all
+* Käytössä oleva varkkoasetukset saadaa komennolla  "ipconfig /all
 * DHCP-palvelimelta saadut verkkoasetukset nollataan komennolla `ipconfig /release"
 * Uudet asetukset pyydetään komennolla `ipconfig /renew`
 
